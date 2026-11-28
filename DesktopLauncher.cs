@@ -8,7 +8,7 @@ internal static class DesktopLauncher
 {
     private static readonly string[] Files =
     {
-        "index.html", "world.css", "world-play.js", "world-render.js", "sky-catalog.js", "story-data.js",
+        "index.html", "index.en.html", "mobile.js", "mobile.css", "language.js", "language.css", "en/mobile.js", "en/sky-catalog.js", "en/solar-lab.js", "en/story-data.js", "en/world-play.js", "en/world-render.js", "en/world.css", "world.css", "world-play.js", "world-render.js", "sky-catalog.js", "story-data.js",
         "solar-lab.js", "classic.html", "styles.css", "app.js", "cover-stars-v3.png",
         "portrait-yuan-tong.png", "portrait-mashayihei.png", "portrait-zhang-fu.png"
     };
@@ -24,7 +24,7 @@ internal static class DesktopLauncher
             string browser = FindBrowser();
             if (browser == null)
             {
-                MessageBox.Show("请安装 Microsoft Edge 或 Google Chrome 后打开观测台。", "观天译历");
+                MessageBox.Show("�밲װ Microsoft Edge �� Google Chrome ��򿪹۲�̨��", "��������");
                 return;
             }
             string uri = new Uri(Path.Combine(folder, "index.html")).AbsoluteUri;
@@ -37,7 +37,7 @@ internal static class DesktopLauncher
         }
         catch (Exception error)
         {
-            MessageBox.Show(error.Message, "无法打开山间观测台", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(error.Message, "�޷���ɽ��۲�̨", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -68,6 +68,7 @@ internal static class DesktopLauncher
         foreach (string file in Files)
         {
             string target = Path.Combine(folder, file);
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
             if (File.Exists(target)) continue;
             string pending = target + "." + Guid.NewGuid().ToString("N") + ".part";
             try
@@ -83,3 +84,4 @@ internal static class DesktopLauncher
         return folder;
     }
 }
+
