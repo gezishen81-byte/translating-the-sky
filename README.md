@@ -50,3 +50,5 @@ The third-party guitar recording used in the private classroom build is not incl
 ## License and third-party data
 
 Original project code is released under the MIT License. Project-generated artwork is made available under the same terms to the extent the contributor holds rights. Third-party catalogue data and external references are not relicensed by this project; see `THIRD_PARTY_NOTICES.md`.
+
+
