@@ -1,0 +1,46 @@
+{
+  "A": {
+    "source": "https://aa.usno.navy.mil/api/celnav?date=2026-04-20&time=13:00:00&coords=39.9,116.4",
+    "utc": "2026-04-20T13:00:00Z",
+    "illumination": 0.13,
+    "phase": "Waxing Crescent",
+    "moon": {
+      "almanac_data": {
+        "dec": 27.373335,
+        "gha": 332.947598,
+        "hc": 17.619063,
+        "zn": 291.302269
+      },
+      "altitude_corrections": {
+        "isCorrected": true,
+        "pa": 0.964081,
+        "refr": -0.055216,
+        "sd": 0.275802,
+        "sum": 1.184668
+      },
+      "object": "Moon"
+    }
+  },
+  "B": {
+    "source": "https://aa.usno.navy.mil/api/celnav?date=2026-05-20&time=13:00:00&coords=39.9,116.4",
+    "utc": "2026-05-20T13:00:00Z",
+    "illumination": 0.19,
+    "phase": "Waxing Crescent",
+    "moon": {
+      "almanac_data": {
+        "dec": 25.074308,
+        "gha": 319.127272,
+        "hc": 26.455496,
+        "zn": 281.593178
+      },
+      "altitude_corrections": {
+        "isCorrected": true,
+        "pa": 0.901081,
+        "refr": -0.034823,
+        "sd": 0.27444,
+        "sum": 1.140697
+      },
+      "object": "Moon"
+    }
+  }
+}

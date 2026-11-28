@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091421">
+<title>观天译历 · 山间观测台</title>
+<link rel="stylesheet" href="world.css">
+<script defer src="sky-catalog.js"></script>
+<script defer src="world-render.js"></script>
+<script defer src="story-data.js"></script>
+<script defer src="solar-lab.js"></script>
+<script defer src="world-play.js"></script>
+</head>
+<body>
+<main id="world" aria-label="山间天文观测台">
+  <canvas id="scene" tabindex="0" aria-label="三维山间观测台。鼠标转向，W A S D 移动，E 切换星名，F 使用设施；对准亮星后左键可读出位置。"></canvas>
+  <div id="vignette"></div>
+  <header>
+    <div class="identity"><span class="seal" aria-hidden="true">天<br>文</span><div><h1>观天译历</h1><span>山 间 观 测 台</span></div></div>
+    <div id="compass" aria-label="面向的方位"><span id="compass-tape"></span><b id="bearing">北 000°</b></div>
+    <nav aria-label="场景工具"><button id="time-toggle" title="切换白天或夜晚，快捷键 T">切换白天 · T</button><button id="labels" aria-pressed="true">星名</button><button id="notes">任务书 · Tab</button><button id="story-button">人物对话 · V</button></nav>
+  </header>
+  <div id="stellar-labels" aria-hidden="true"></div>
+  <div id="place-pins" aria-label="观测台设施"></div>
+  <div id="reticle" aria-hidden="true"></div>
+  <aside id="star-info" hidden aria-live="polite"><button aria-label="关闭恒星读数" id="close-star">×</button><small>恒星位置</small><strong id="star-name"></strong><span id="star-reading"></span></aside>
+  <div id="movement" aria-label="移动"><button data-step="forward" aria-label="前进">↑</button><div><button data-step="left" aria-label="向左移动">←</button><button data-step="back" aria-label="后退">↓</button><button data-step="right" aria-label="向右移动">→</button></div></div>
+  <aside id="instrument-preview" hidden aria-label="简仪转动演示"><div class="preview-heading">简仪 · 同步转动</div><canvas id="mini-instrument" aria-label="同步显示简仪方位转动与窥衡俯仰"></canvas><div id="mini-reading"></div></aside>
+  <div id="stage-success" popover="manual" role="status" aria-live="polite"><span>✓ 阶段完成</span><strong id="success-copy"></strong></div>
+  <button id="mouse-state" type="button" hidden>打开观测菜单</button>
+  <dialog id="cover" aria-labelledby="cover-title" tabindex="-1">
+    <div class="cover-glow" aria-hidden="true"></div>
+    <svg class="cover-art" aria-hidden="true" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ridge-fill" x2="0" y2="1"><stop stop-color="#395264"/><stop offset="1" stop-color="#13202e"/></linearGradient>
+        <linearGradient id="wall-fill" x2=".2" y2="1"><stop stop-color="#b4a486"/><stop offset="1" stop-color="#39444b"/></linearGradient>
+      </defs>
+      <g class="cover-trails" fill="none">
+        <circle cx="850" cy="265" r="38" stroke="#dfc697" stroke-width="1.6" opacity="0.18" stroke-dasharray="45 20 12 110" transform="rotate(0 850 265)"/>
+        <circle cx="850" cy="265" r="47" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="48 22 13 114" transform="rotate(29 850 265)"/>
+        <circle cx="850" cy="265" r="56" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="51 24 14 118" transform="rotate(58 850 265)"/>
+        <circle cx="850" cy="265" r="65" stroke="#89acbd" stroke-width="0.7" opacity="0.45" stroke-dasharray="54 26 15 122" transform="rotate(87 850 265)"/>
+        <circle cx="850" cy="265" r="74" stroke="#dfc697" stroke-width="0.7" opacity="0.54" stroke-dasharray="57 28 16 126" transform="rotate(116 850 265)"/>
+        <circle cx="850" cy="265" r="83" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="60 30 17 130" transform="rotate(145 850 265)"/>
+        <circle cx="850" cy="265" r="92" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="63 32 18 134" transform="rotate(174 850 265)"/>
+        <circle cx="850" cy="265" r="101" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="66 34 19 138" transform="rotate(203 850 265)"/>
+        <circle cx="850" cy="265" r="110" stroke="#dfc697" stroke-width="0.7" opacity="0.45" stroke-dasharray="69 36 20 142" transform="rotate(232 850 265)"/>
+        <circle cx="850" cy="265" r="119" stroke="#89acbd" stroke-width="0.7" opacity="0.54" stroke-dasharray="72 38 21 146" transform="rotate(261 850 265)"/>
+        <circle cx="850" cy="265" r="128" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="75 40 22 150" transform="rotate(290 850 265)"/>
+        <circle cx="850" cy="265" r="137" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="78 42 23 154" transform="rotate(319 850 265)"/>
+        <circle cx="850" cy="265" r="146" stroke="#dfc697" stroke-width="0.7" opacity="0.36" stroke-dasharray="81 44 24 158" transform="rotate(348 850 265)"/>
+        <circle cx="850" cy="265" r="155" stroke="#89acbd" stroke-width="0.7" opacity="0.45" stroke-dasharray="84 46 25 162" transform="rotate(377 850 265)"/>
+        <circle cx="850" cy="265" r="164" stroke="#89acbd" stroke-width="0.7" opacity="0.54" stroke-dasharray="87 48 26 166" transform="rotate(406 850 265)"/>
+        <circle cx="850" cy="265" r="173" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="90 50 27 170" transform="rotate(435 850 265)"/>
+        <circle cx="850" cy="265" r="182" stroke="#dfc697" stroke-width="0.7" opacity="0.27" stroke-dasharray="93 52 28 174" transform="rotate(464 850 265)"/>
+        <circle cx="850" cy="265" r="191" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="96 54 29 178" transform="rotate(493 850 265)"/>
+        <circle cx="850" cy="265" r="200" stroke="#89acbd" stroke-width="0.7" opacity="0.45" stroke-dasharray="99 56 30 182" transform="rotate(522 850 265)"/>
+        <circle cx="850" cy="265" r="209" stroke="#89acbd" stroke-width="0.7" opacity="0.54" stroke-dasharray="102 58 31 186" transform="rotate(551 850 265)"/>
+        <circle cx="850" cy="265" r="218" stroke="#dfc697" stroke-width="1.6" opacity="0.18" stroke-dasharray="105 60 32 190" transform="rotate(580 850 265)"/>
+        <circle cx="850" cy="265" r="227" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="108 62 33 194" transform="rotate(609 850 265)"/>
+        <circle cx="850" cy="265" r="236" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="111 64 34 198" transform="rotate(638 850 265)"/>
+        <circle cx="850" cy="265" r="245" stroke="#89acbd" stroke-width="0.7" opacity="0.45" stroke-dasharray="114 66 35 202" transform="rotate(667 850 265)"/>
+        <circle cx="850" cy="265" r="254" stroke="#dfc697" stroke-width="0.7" opacity="0.54" stroke-dasharray="117 68 36 206" transform="rotate(696 850 265)"/>
+        <circle cx="850" cy="265" r="263" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="120 70 37 210" transform="rotate(725 850 265)"/>
+        <circle cx="850" cy="265" r="272" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="123 72 38 214" transform="rotate(754 850 265)"/>
+        <circle cx="850" cy="265" r="281" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="126 74 39 218" transform="rotate(783 850 265)"/>
+        <circle cx="850" cy="265" r="290" stroke="#dfc697" stroke-width="0.7" opacity="0.45" stroke-dasharray="129 76 40 222" transform="rotate(812 850 265)"/>
+        <circle cx="850" cy="265" r="299" stroke="#89acbd" stroke-width="0.7" opacity="0.54" stroke-dasharray="132 78 41 226" transform="rotate(841 850 265)"/>
+        <circle cx="850" cy="265" r="308" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="135 80 42 230" transform="rotate(870 850 265)"/>
+        <circle cx="850" cy="265" r="317" stroke="#89acbd" stroke-width="0.7" opacity="0.27" stroke-dasharray="138 82 43 234" transform="rotate(899 850 265)"/>
+        <circle cx="850" cy="265" r="326" stroke="#dfc697" stroke-width="0.7" opacity="0.36" stroke-dasharray="141 84 44 238" transform="rotate(928 850 265)"/>
+        <circle cx="850" cy="265" r="335" stroke="#89acbd" stroke-width="0.7" opacity="0.45" stroke-dasharray="144 86 45 242" transform="rotate(957 850 265)"/>
+        <circle cx="850" cy="265" r="344" stroke="#89acbd" stroke-width="0.7" opacity="0.54" stroke-dasharray="147 88 46 246" transform="rotate(986 850 265)"/>
+        <circle cx="850" cy="265" r="353" stroke="#89acbd" stroke-width="1.6" opacity="0.18" stroke-dasharray="150 90 47 250" transform="rotate(1015 850 265)"/>
+        <circle cx="850" cy="265" r="362" stroke="#dfc697" stroke-width="0.7" opacity="0.27" stroke-dasharray="153 92 48 254" transform="rotate(1044 850 265)"/>
+        <circle cx="850" cy="265" r="371" stroke="#89acbd" stroke-width="0.7" opacity="0.36" stroke-dasharray="156 94 49 258" transform="rotate(1073 850 265)"/>
+      </g>
+      <circle cx="850" cy="265" r="3" fill="#fff1cf"/>
+      <path fill="#283d53" opacity=".65" d="M0 580L130 458L240 510L360 388L470 470L580 422L690 480L810 408L940 454L1060 365L1200 440V760H0Z"/>
+      <path fill="url(#ridge-fill)" d="M0 690L170 558L300 615L445 517L570 564L700 477L830 543L950 474L1100 540L1200 512V760H0Z"/>
+      <g class="cover-constellation">
+        <path d="M108 132L188 87L264 142L335 92L414 156 M737 111L805 72L872 126L960 83L1063 142 M698 532L768 474L838 521L923 461L1048 506"/>
+        <g><circle cx="108" cy="132" r="3"/><circle cx="188" cy="87" r="5"/><circle cx="264" cy="142" r="3"/><circle cx="335" cy="92" r="4"/><circle cx="414" cy="156" r="3"/><circle cx="737" cy="111" r="3"/><circle cx="805" cy="72" r="5"/><circle cx="872" cy="126" r="3"/><circle cx="960" cy="83" r="4"/><circle cx="1063" cy="142" r="3"/><circle cx="698" cy="532" r="3"/><circle cx="768" cy="474" r="4"/><circle cx="838" cy="521" r="3"/><circle cx="923" cy="461" r="5"/><circle cx="1048" cy="506" r="3"/></g>
+      </g>
+      <g class="cover-stars"><circle cx="80" cy="250" r="2"/><circle cx="146" cy="348" r="1.5"/><circle cx="231" cy="248" r="2.5"/><circle cx="390" cy="294" r="1.5"/><circle cx="470" cy="88" r="2"/><circle cx="540" cy="182" r="1.5"/><circle cx="1120" cy="222" r="2"/><circle cx="1018" cy="310" r="1.5"/><circle cx="1100" cy="642" r="2.5"/><circle cx="548" cy="594" r="2"/><circle cx="421" cy="664" r="1.5"/><circle cx="176" cy="610" r="2"/></g>
+      <g class="cover-wall">
+        <path fill="#101d2b" d="M-30 755 C80 735 125 641 222 657 S330 705 401 629 S496 569 555 588 S640 611 692 559 S773 521 820 540 S911 566 967 524 S1094 520 1230 549 V780H-30Z"/>
+        <path d="M-30 738 C80 718 125 624 222 640 S330 688 401 612 S496 552 555 571 S640 594 692 542 S773 504 820 523 S911 549 967 507 S1094 503 1230 532" fill="none" stroke="#48535a" stroke-width="18" stroke-linecap="round"/>
+        <path d="M-30 738 C80 718 125 624 222 640 S330 688 401 612 S496 552 555 571 S640 594 692 542 S773 504 820 523 S911 549 967 507 S1094 503 1230 532" fill="none" stroke="#a49d87" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-30 738 C80 718 125 624 222 640 S330 688 401 612 S496 552 555 571 S640 594 692 542 S773 504 820 523 S911 549 967 507 S1094 503 1230 532" transform="translate(0 -5)" fill="none" stroke="#8d9185" stroke-width="7" stroke-dasharray="5 8"/>
+        <g fill="#53616a" stroke="#a9a48c" stroke-width="1">
+          <path d="M453 574V548H449V536H458V541H466V536H475V541H483V536H492V548H488V574Z"/>
+          <path d="M741 521V502H738V493H745V497H752V493H759V497H766V493H773V502H770V521Z"/>
+          <path d="M1039 508V493H1037V486H1043V490H1049V486H1055V490H1061V486H1067V493H1065V508Z"/>
+        </g>
+        <g fill="#1a2c38"><path d="M465 569V555Q470 549 476 555V569Z"/><path d="M750 517V507Q755 501 760 507V517Z"/></g>
+      </g>
+      <g class="cover-terrace">
+        <path d="M758 687 Q940 653 1150 686 L1200 760H698Z" fill="#0b1825"/>
+        <ellipse cx="940" cy="687" rx="169" ry="19" fill="#23343e" stroke="#9b91754d"/>
+        <path d="M771 692Q940 724 1109 692M788 706Q940 734 1092 706" fill="none" stroke="#536068" stroke-width="2"/>
+      </g>
+      <g class="cover-instrument" transform="translate(940 440) scale(.64)">
+        <ellipse rx="210" ry="210"/><ellipse rx="210" ry="72" transform="rotate(-14)"/><ellipse rx="72" ry="210" transform="rotate(23)"/><circle r="154"/><circle r="93"/><path d="M-225 0H225M0-225V225"/>
+        <g class="cover-sight" transform="rotate(-27)"><rect x="-170" y="-13" width="340" height="26" rx="4"/><path d="M-133-28V28M133-28V28"/><circle r="7"/></g>
+        <path class="cover-brace" d="M-126 183L-180 298M126 183L180 298M-202 298H202M-154 326H154M-54 210V298M54 210V298"/>
+        <path class="cover-base" d="M-218 326H218L184 356H-184Z M-116 356H116L94 386H-94Z"/>
+      </g>
+    </svg>
+    <section class="cover-panel">
+      <div class="cover-brand"><span class="cover-seal">天<br>文</span><span>山 间 观 测 台</span></div>
+      <p class="cover-kicker">历算相遇 · 共观星辰</p>
+      <h2 id="cover-title">观天译历</h2>
+      <p class="cover-lead">在同一夜色下校合记录，理解不同历算传统如何彼此交流、调整与延续。</p>
+      <div class="cover-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+      <button id="start-game" class="primary">开始观测</button>
+      <p id="cover-progress">第一夜 · 山间观测台</p>
+      <div class="cover-secondary"><button id="cover-reset" type="button">重新开始</button><button id="cover-exit" type="button">退出游戏</button></div>
+    </section>
+    <div class="cover-foot"><span>移动鼠标环顾 · WASD 行走</span><span>简仪观星 · 历算校合</span></div>
+  </dialog>
+  <div id="transition" hidden role="status" aria-live="polite" aria-label="正在进入山间观测台">
+    <div class="transition-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="transition-instrument" aria-hidden="true" viewBox="0 0 260 260">
+      <circle class="transition-outer" cx="130" cy="130" r="102"/>
+      <circle class="transition-dial" cx="130" cy="130" r="75"/>
+      <ellipse class="transition-orbit orbit-a" cx="130" cy="130" rx="102" ry="37"/>
+      <ellipse class="transition-orbit orbit-b" cx="130" cy="130" rx="37" ry="102"/>
+      <path class="transition-axis" d="M130 18V242M18 130H242"/>
+      <g class="transition-sight"><path d="M52 130H208"/><circle cx="130" cy="130" r="5"/></g>
+      <path class="transition-ticks" d="M130 18V28M130 232V242M18 130H28M232 130H242"/>
+      <circle class="transition-star" cx="130" cy="130" r="3"/>
+    </svg>
+    <section class="transition-copy">
+      <small>观 天 译 历 · 山 间 观 测 台</small>
+      <strong id="transition-title">正在校准星图</strong>
+      <span id="transition-detail">展开山间观测台</span>
+      <div class="transition-progress" aria-hidden="true"><i></i></div>
+    </section>
+  </div>
+  <dialog id="entry" aria-label="观测菜单" tabindex="-1">
+    <svg class="menu-corners" aria-hidden="true" width="0" height="0"><defs><path id="menu-corner" d="M2 38V2H38 M10 30V10H30 M18 22V18H22"/></defs></svg>
+    <svg class="menu-corner top-left" aria-hidden="true" viewBox="0 0 40 40"><use href="#menu-corner"/></svg>
+    <svg class="menu-corner top-right" aria-hidden="true" viewBox="0 0 40 40"><use href="#menu-corner"/></svg>
+    <svg class="menu-corner bottom-left" aria-hidden="true" viewBox="0 0 40 40"><use href="#menu-corner"/></svg>
+    <svg class="menu-corner bottom-right" aria-hidden="true" viewBox="0 0 40 40"><use href="#menu-corner"/></svg>
+    <div class="menu-emblem" aria-hidden="true"><span></span><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="25"/><ellipse cx="36" cy="36" rx="25" ry="10" transform="rotate(-35 36 36)"/><ellipse cx="36" cy="36" rx="10" ry="25" transform="rotate(-35 36 36)"/><path d="M36 5V11 M36 61V67 M5 36H11 M61 36H67"/><circle class="emblem-star" cx="36" cy="36" r="2.5"/></svg><span></span></div>
+    <div class="pause-links"><button id="enter-world">进入观测台</button><button id="entry-time">切换白天</button><button id="entry-settings">设置</button><button id="entry-reset">重置游戏</button><button id="entry-exit">退出游戏</button></div>
+  </dialog>
+  <dialog id="exit-screen" aria-labelledby="exit-title"><h2 id="exit-title">本次观测已结束</h2><p>进度已保存。若浏览器没有自动关闭窗口，可直接关闭此窗口。</p><button id="exit-return" class="primary">返回游戏</button></dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <div class="chat-header"><div><small>观测台同僚 · 4 人</small><h2 id="story-title"></h2></div><button id="story-close" aria-label="关闭对话，继续任务">×</button></div>
+    <details id="chat-members"><summary>元统、马沙亦黑、张辅和你 · 查看成员</summary><div id="story-cast" aria-label="认识同行者"></div><div id="character-bio" aria-live="polite" hidden></div></details>
+    <div id="story-body" tabindex="0" aria-label="本阶段群聊记录，可上下滚动">
+      <p id="story-chapter" class="chat-notice"></p><p id="story-setting" class="chat-notice"></p>
+      <section id="story-timeline" class="story-timeline" aria-label="译书与学习的历史时间线">
+        <h3>这份笔记从哪里来？</h3>
+        <ol><li><strong>1382 · 合作译书</strong><span>吴伯宗、李翀与马沙亦黑等回回学者合作，解释原文、译写天文书籍。</span></li><li><strong>1385 · 派员学习</strong><span>张辅、成著、侯政奉命向回回学者学习历算。</span></li><li><strong>约1388 · 带回笔记</strong><span>三年学习后带回记录，元统开始研读。你的故事从这里展开。</span></li></ol>
+        <p>历史人物与背景有据；本场会面、对白、摘抄失误和算例为教学演绎。</p>
+      </section>
+      <section id="observation-checklist" class="observation-checklist" hidden aria-label="张辅摘抄的观测核对单"><small>张辅摘抄 · 观测核对单</small><h3>同一观测日期 · 今晚 / 观测 A</h3><div class="checklist-values"><div><span>元统的材料</span><strong>120日</strong></div><div><span>马沙亦黑的材料</span><strong>30日</strong></div></div><p>张辅分别摘抄了两份材料中同一天的日数，注明了来源，却没有抄上各自的起算说明。</p><small>虚构教学材料 · 数值为示意</small></section>
+      <div id="dialogue-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="人物对话"></div><div id="story-feedback" role="status" aria-live="polite"></div>
+      <details class="story-context"><summary>情境与历史说明</summary><p id="story-context"></p><p>元统、马沙亦黑、张辅为历史人物；玩家、具体会面、对白和算例为教学演绎。头像为示意，不是历史肖像。群聊展示不同知识传统之间的交流；星空使用画面标注的现代日期。</p><p><a href="https://harg.kasi.re.kr/pro_plus/down/201205/201205_029-040.pdf" target="_blank" rel="noopener">人物与时间线依据：石云里，2012，第33—34页</a> · <a href="https://zh.wikisource.org/wiki/明史/卷37" target="_blank" rel="noopener">《明史·历七》译书记载</a></p></details>
+    </div>
+    <div class="chat-footer"><div class="story-task"><strong>接下来由你完成</strong><p id="story-task"></p></div><div class="story-actions"><button id="story-wrong" hidden></button><button id="story-show-all" type="button" hidden>显示全部</button><span class="chat-return-hint">按 V 可重读对话</span><button id="story-next" class="primary"></button></div></div>
+  </dialog>
+  <dialog id="epilogue" aria-labelledby="epilogue-title"><small>尾声 · 历史中的后续</small><h2 id="epilogue-title">手稿合上之后，历算的交流仍在继续</h2>
+    <p class="epilogue-intro">旁白</p>
+    <p>元统、马沙亦黑、张辅是真实历史人物，本游戏安排的具体会面与算例为演绎。1382年，明廷组织儒臣与回回学者合作译书；1385年，张辅等三名天文官奉命学习回回历算，三年后带回笔记。元统继续研究，于1396年完成《纬度太阳通径》，尝试调整太阳推算的起点及配套表格、算法。</p>
+    <p>此后，回回历法与明代官方的《大统历》长期参用。它没有取代日常颁行的历法，却在交食、行星等天文推算中提供了另一套方法。万历十二年（1584），一次日食预报中回回历的判断得到验证，朝廷批准将相关方法纂入《大统历》，以备考验。</p>
+    <p>到了明末清初，欧洲天文学传入，历算又经历了新的改造。清代采用西洋新法编制时宪历，回回历法的官方地位逐步改变。1657 年，钦天监回回科被裁撤；清初历法争论中旧法一度再用，1669 年朝廷重新确立时宪历的使用。</p>
+    <p>一套方法会被修订，也会退出官方使用，但它曾经带来的知识与交流，并不会因此消失。回回历法在中国的历史，留下了翻译、学习、改编和参验的记录。后来的人继续面对同一片天空，也继续检验前人留下的答案。</p>
+    <details><summary>史实依据与故事边界</summary><p>本游戏的初稿与测影算例均为教学虚构，不是上述历史发展的直接原因。</p><ul>
+      <li><a href="https://zgks.cbpt.cnki.net/portal/journal/portal/client/paper/fe5f43c2f702fe9d65f44156d57999b2" target="_blank" rel="noopener">石云里、魏弢：元统《纬度太阳通径》的发现</a>——明初太阳算法的起点改编。</li>
+      <li><a href="https://zh.wikisource.org/zh-hans/明史_(四库全书本)/卷031" target="_blank" rel="noopener">《明史》卷三十一</a>——回回历书翻译、1584 年参验与纂入建议。</li>
+      <li><a href="https://www.qinghistory.cn/qsbk/twlf/" target="_blank" rel="noopener">中华文史网：钦天监</a>——1657 年回回科裁撤。</li>
+      <li><a href="https://www.dpm.org.cn/Uploads/pdf/1609/T00026_00.pdf" target="_blank" rel="noopener">故宫博物院：清初历法之争</a>——观测检验与时宪历的恢复。</li>
+    </ul></details><button id="epilogue-next" class="primary">查看我们的研究成果</button></dialog>
+  <dialog id="completion" aria-labelledby="completion-title"><div class="completion-seal">成</div><small>观天译历 · 历算参验</small><h2 id="completion-title">太阳算法改编初稿已提交</h2><p>你们完成了夜间记录训练、起算日数转换、示意表查算和白天测影核对，整理出一份可供同僚复算的研究初稿。</p><p><strong>共同留下：</strong>星位练习记录、两种起点对照、影长预报与模拟实读差值。<br><strong>下一步：</strong>补充更多日期的表项与观测，再检验推算精度。</p><p class="fine">这是一项虚构教学研究的阶段成果，不代表创制新历法，也不证明回回历法或大统历孰优。</p><div><button id="review-completion" class="primary">查阅研究初稿</button><button id="continue-world">返回观测台</button></div></dialog>
+  <template id="recognition-template">
+    <section class="recognition-story"><small>约1388年之后 · 持续参校〔剧情演绎〕</small><h3>把知识的来路，也写进说明稿</h3><p>故事中的整理工作继续进行：原书说明、学习笔记与本地换算步骤分别标注，同僚据此复算，送回了意见。</p>
+    <p><strong>张辅：</strong>同僚回信了。他们照着补全的说明，能把本地日数换成原表所需的输入。</p><p><strong>马沙亦黑：</strong>请把原书的计数、我们所作的译释，以及本地的调整分别写明。让读者知道每一步从何而来，他才可以使用，也可以追问。</p><p><strong>张辅：</strong>我把三部分分列，原表的出处与未定的差值也都留着。</p><p><strong>元统：</strong>译得明白，还要用得明白。这份说明可以供同僚参校，其他表项继续研究。</p>
+    <button id="open-recognition" class="primary">展开钦天监批复</button></section>
+    <section id="recognition-decree" class="recognition-decree" hidden><small>钦天监批复 · 剧情拟作</small><h3>历算整理稿批复</h3><p>所呈历算说明，起算有据，步骤可循。准予留存，供监中学习、试算与参校。参与整理诸人，予以嘉奖；拨给纸墨，继续观测校核。未定之处，仍须据实记载，不得隐去。</p><div class="recognition-stamp">留存参校</div><p><strong>共同署名：</strong>元统、马沙亦黑、张辅、你</p><p><strong>获赠：</strong>研究用纸墨与继续观测的支持</p><p class="fine">批复、嘉奖及小组经历均为虚构，不是历史诏书，也不表示本组成果被编入《大统历》。</p><button id="accept-recognition" class="primary">收存批复与共同署名稿</button></section>
+    <section id="recognition-ending" hidden><h3>不同的知识，可以共同传下去</h3><p><strong>你：</strong>这份稿子留下的是谁的方法？</p><p><strong>元统：</strong>既有传入的原法，也有我们为本地使用补写的步骤。把来路交代清楚，后来的人才能接着检验。</p><p><strong>马沙亦黑：</strong>我的朋友，书可以远行，书中的方法却要靠人彼此讲明。如今我们一同解释、一同核对，后来的人便多了一条可以走的路。</p><p class="recognition-reward">已收存：历算说明稿 · 同僚参校印记 · 纸墨嘉奖</p><p class="fine">以上批复与对话为剧情演绎；接下来进入历史上的1396年。</p></section>
+    <section id="historical-outcome" hidden><small>历史后续 · 1396年</small><h3>从学习原法，到编写《纬度太阳通径》</h3><p>元统在长期研究中，尝试将回回太阳推算的春分起算方式调整为符合中国冬至起算惯例的形式，并调整配套表格和算法，于1396年完成《纬度太阳通径》。</p><p>这体现了伊斯兰天文知识在中国被理解、研究和改编的过程。技术上的意义，是让传入的方法能够在本地计算约定下使用；不能仅凭改变起点断言精度提高。</p><p class="fine">著述及改编方向有历史依据。本局核对单、日影算例与批复均为演绎，不是该书原稿，也不是其成书原因。</p><p><a href="https://harg.kasi.re.kr/pro_plus/down/201205/201205_029-040.pdf" target="_blank" rel="noopener">查看研究依据 · 石云里，第33—34页</a></p></section>
+  </template>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer id="hud">
+    <section id="quest"><div class="eyeline"><i></i><span id="phase-label"></span></div><h2 id="quest-title"></h2><p id="quest-copy"></p><p id="companion-cue"></p></section>
+    <div id="world-action"><button id="use" class="primary"></button><div class="muted control-hint">WASD 行走 · Shift 跑步 · F 使用 · Tab 任务书 · V 对话 · Esc 菜单</div></div>
+    <section id="aim-controls" hidden><div class="az-alt" id="aim-reading"></div><div class="button-row"><button id="inspect">看仪器转动</button><button id="assist-aim">指向目标附近</button><button id="record-star" class="primary" disabled>右键记录星位</button><button id="exit-aim">离开仪器 · Esc</button></div></section>
+  </footer>
+  <div id="clock-line"><span id="clock"></span><span id="site"></span></div>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="paper-head"><div><small id="sheet-tag"></small><h2 id="sheet-title"></h2></div><button class="close" id="close-sheet" aria-label="合上">×</button></div><div id="pages"></div></dialog>
+  <div id="failure" hidden><h2>观测台暂时无法绘制</h2><p id="reason"></p><a href="classic.html">打开兼容版</a></div>
+</main>
+<noscript>请启用 JavaScript 进入山间观测台。</noscript>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <title>观天译历：观测台的任务</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>观天译历</strong><small>观测台的任务 · Astronomy × Technology</small></div></div>
+      <div class="top-actions"><span id="save-status" aria-live="polite">进度保存在本机</span><button id="sound-btn" class="icon-btn" type="button" aria-label="切换声音">声音：关</button><button id="motion-btn" class="icon-btn" type="button" aria-label="切换动画">动画：开</button><button id="restart-btn" class="icon-btn" type="button">重新开始</button></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="eyebrow">展馆导览 / EXHIBITION</div>
+        <h1>观天译历<span>两种起点，一次交流</span></h1>
+        <p class="thesis">元明中国通过选择与适配伊斯兰历算方法，扩展了本土技术实践；元统调整太阳计算的起算基准，以及回回历算的长期并用，体现了这一过程。</p>
+        <ol class="steps" id="steps"><li data-step="observe">01 <b>观天</b><small>操作仪器，留下记录</small></li><li data-step="align">02 <b>对照</b><small>让同一个春分重合</small></li><li data-step="apply">03 <b>应用</b><small>用对应关系安排观测</small></li><li data-step="judge">04 <b>回看</b><small>用史料判断互鉴</small></li></ol>
+        <div class="sidebar-note"><strong>关于这件作品</strong><p>现代教学模拟。仪器结构、天空方向和 360 示意天均经过简化。史实依据可在资料卡中查看。</p></div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="scene-head"><div><div class="eyebrow" id="scene-index">准备进入 / START</div><h2 id="scene-title">观测台的任务</h2><p id="scene-subtitle">亲手留下两次观测，再让两套起算记录指向同一天。</p></div><div class="day-chip" id="day-chip">教学日期 <b>—</b></div></div>
+
+        <section id="intro-panel" class="stage-panel intro-panel">
+          <div class="intro-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="intro-star">✦</div><div class="intro-horizon"></div></div>
+          <div class="intro-copy"><span class="eyebrow">INTERACTIVE EXHIBITION · 约 6—8 分钟</span><h3>从一条观测记录，走进一段知识交流</h3><p>你将在教学观测台操作一台简仪地平部分的示意模型，再整理来自伊斯兰天文传统的历算资料，完成第二次观测。</p><button id="start-btn" class="primary" type="button">进入观测台 <span>→</span></button><p class="fine">可以随时暂停。进度会保存在本机浏览器。</p></div>
+        </section>
+
+        <section id="observe-panel" class="stage-panel hidden" aria-label="仪器观测">
+          <div class="observe-grid"><div class="sky-card"><div class="sky-top"><span class="pill">可操作 3D 仪器</span><span id="render-status">正在加载</span></div><div class="sky" id="sky"><div class="sky-glow"></div><div class="sun" id="sun" aria-label="模拟目标">✦</div><canvas id="instrument" aria-label="可转动的简仪地平部分教学模型"></canvas><div class="crosshair" aria-hidden="true"><i></i><i></i></div><div class="compass"><span>北 N</span><span>东 E</span><span>南 S</span><span>西 W</span></div></div><div class="sky-caption">拖动仪器画面调整；也可用滑条或方向键。太阳与方向数据均为教学模拟。<a href="https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211116_252346.shtml" target="_blank" rel="noopener">简仪结构参考：中国国家博物馆 ↗</a></div></div><div class="control-card"><div class="card-heading"><span>OBSERVATION</span><h3 id="obs-heading">观测 A</h3></div><div class="target-box"><span>当前目标</span><strong id="target-caption">方位 135° · 高度 45°</strong><small>角度使用现代度数，仅供教学操作</small></div><label for="azimuth">方位 <output id="az-value">110°</output></label><input id="azimuth" type="range" min="0" max="360" step="0.2" value="110"><label for="altitude">高度 <output id="alt-value">20°</output></label><input id="altitude" type="range" min="0" max="85" step="0.2" value="20"><div class="aim-status" id="aim-status" role="status">沿提示方向调整仪器</div><button id="record-btn" class="primary full" type="button" disabled>记录此刻</button><div class="small-actions"><button id="hint-btn" type="button">提示</button><button id="assist-btn" type="button">辅助瞄准</button><button id="reset-angle-btn" type="button">回到初始方向</button></div><p class="fine">记录只在方位与高度都对准后启用。虚拟太阳不涉及实体观测。</p></div></div>
+        </section>
+
+        <section id="source-panel" class="stage-panel hidden"><div class="section-intro"><div class="eyebrow">1396 · 进入另一份天文资料</div><h3>同一天，为何有不同的起算记录？</h3><p>元明之际，中国的天文官员接触并学习伊斯兰历算。先打开资料，看看这段知识如何到来。</p></div><div class="source-grid" id="source-grid"></div><button id="source-next" class="primary" type="button" disabled>展开两把时间尺 <span>→</span></button></section>
+
+        <section id="timeline-panel" class="stage-panel hidden"><div class="timeline-wrap"><div class="lesson-banner"><span class="pill">360 示意天教学模型</span><p id="timeline-instruction">拖动下尺，让两把尺上代表<strong>同一个春分</strong>的标记对齐。</p></div><div class="record-lock">观测 A 已锁定 <b>第 120 示意天</b><span>调整时间尺不会改变天空或观测记录</span></div><div class="ruler-area" id="ruler-area"><div class="ruler-label">任务册 · 冬至起算</div><div class="ruler ruler-fixed"><div class="ruler-line"></div><span class="rmark winter" style="left:8%">冬至 0</span><span class="rmark equinox" style="left:36%">春分 90</span><span class="rmark observation" style="left:45.333%">观测 A 120</span><span class="rmark next" style="left:54.667%">任务 B 150</span></div><div class="ruler-label">资料 · 春分起算 <em>可拖动</em></div><div class="ruler-viewport" id="ruler-viewport"><div class="ruler ruler-movable" id="ruler-movable" tabindex="0" role="slider" aria-label="移动春分起算尺" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ruler-line"></div><span class="rmark equinox" id="source-equinox" style="left:8%">春分 0</span><span class="rmark observation" style="left:17.333%">观测 A 30</span><span class="rmark next" style="left:26.667%">任务 B 60</span><div class="grip">⋮⋮ 拖动这把尺</div></div></div><div class="alignment-line hidden" id="alignment-line"></div></div><div class="timeline-controls"><div id="align-status" class="aim-status" role="status">找到两个“春分”标记</div><div><button id="align-help" type="button">辅助对齐</button><button id="align-reset" type="button">尺子回中</button><button id="align-confirm" class="primary" type="button" disabled>锁定对应</button></div></div><div id="timeline-after" class="hidden"><div class="same-date"><strong>同一天，两种计数</strong><p>观测 A 的日期没有变。选择两个起点，看看分别数了多少天。</p><div class="count-buttons"><button id="show-winter" type="button">从冬至数 <b>120</b> 示意天</button><button id="show-spring" type="button">从春分数 <b>30</b> 示意天</button></div><div id="count-feedback" class="count-feedback">点击两条路径各看一次。</div></div><div id="apply-box" class="apply-box hidden"><p>历史上的适配还涉及相应的<strong>表格与算法</strong>；滑动时间尺只是帮助理解起算关系。</p><button id="apply-btn" class="primary" type="button">应用到任务册 <span>→</span></button></div></div></div></section>
+
+        <section id="schedule-panel" class="stage-panel hidden"><div class="section-intro"><div class="eyebrow">第二次任务 / APPLICATION</div><h3>把新的观测放进任务册</h3><p>请安排“春分后 60 示意天”的观测。移动游标时只预览日期，已记录的天空保持不变。</p></div><div class="schedule-card"><div class="schedule-scale"><span>春分后 10</span><span>春分后 80</span></div><input id="schedule-range" type="range" min="100" max="170" step="1" value="120" aria-label="选择下一次任务的教学日期"><div class="date-pair"><div><small>冬至起算</small><strong id="schedule-winter">120</strong><span>示意天</span></div><div class="pair-equals">＝<small>同一天</small></div><div><small>春分起算</small><strong id="schedule-spring">30</strong><span>示意天</span></div></div><div id="schedule-status" class="aim-status">将右侧计数移到 60</div><button id="schedule-confirm" class="primary" type="button" disabled>安排此任务</button></div><div class="schedule-next hidden" id="schedule-next"><p>已安排：第 150 示意天。点击后才会前往新的观测日，仪器保留上一次方向。</p><button id="go-b" class="primary" type="button">前往该观测日 <span>→</span></button></div></section>
+
+        <section id="done-panel" class="stage-panel hidden"><div class="done-hero"><span class="eyebrow">两次观测已完成</span><h3>同一片天空，留下两种读法</h3><p>你操作仪器记录了两次方向，并让使用不同起点的日期记录指向同一天。</p></div><div class="record-grid" id="record-grid"></div><div class="evidence-grid"><article><span>01 / 主动选择</span><h4>学习与译介</h4><p>明初朝廷派天文官员向穆斯林天文学家学习，并组织相关著作的译介。</p><a href="https://harg.kasi.re.kr/pro_plus/down/201205/201205_all.pdf" target="_blank" rel="noopener">查看研究依据 ↗</a></article><article><span>02 / 适应改造</span><h4>起算基准与配套计算</h4><p>元统在 1396 年完成《纬度太阳通径》，将相关太阳计算从春分起算调整到此前冬至的本地惯例，并处理相应表格和算法。</p><a href="https://harg.kasi.re.kr/pro_plus/down/201205/201205_all.pdf" target="_blank" rel="noopener">查看研究依据 ↗</a></article><article><span>03 / 持续整合</span><h4>长期并用</h4><p>回回历算在中国长期与官方历法并行使用，成为天文计算实践的一项资源。</p><a href="https://www.cambridge.org/core/journals/highlights-of-astronomy/article/islamic-astronomy-in-china-two-new-sources-for-the-huihui-li-islamic-calendar/84E91826C9632A53D43BFD2D764F6324" target="_blank" rel="noopener">查看研究依据 ↗</a></article></div><div class="closing"><strong>本作论点</strong><p>元明中国通过选择与适配伊斯兰历算方法，扩展了本土技术实践；元统调整太阳计算的起算基准，以及回回历算的长期并用，体现了这一过程。</p><small>教学模型说明：360 天、太阳方向、3D 把手与两次观测均为现代模拟；本作不复原古代计算结果。</small><div class="closing-actions"><button id="review-sources" type="button">回看资料</button><button id="play-again" type="button" class="primary">再试一次</button></div></div></section>
+      </section>
+    </main>
+    <footer><span>观天译历 · 独立交互作品</span><span>历史研究依据见游戏资料卡 · 教学操作均有示意标记</span></footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

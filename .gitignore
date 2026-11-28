@@ -1,0 +1,7 @@
+*.exe
+*.next.exe
+node_modules/
+.env
+.env.*
+playwright-report/
+test-results/
