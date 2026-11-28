@@ -1,0 +1,36 @@
+.language-switch{display:inline-block;margin-top:10px;color:#ead3a2;font:15px/1.5 system-ui,sans-serif;text-underline-offset:4px}
+#entry .language-switch{color:#344b46;text-align:center}
+html[lang=en] body{font-family:Georgia,system-ui,serif}
+html[lang=en] button,html[lang=en] .task-list li,html[lang=en] .book-nav,html[lang=en] .eyeline{letter-spacing:0!important;font-family:Georgia,serif}
+html[lang=en] #cover .cover-lead{text-align:left;letter-spacing:0}
+html[lang=en] #cover #start-game{letter-spacing:0;white-space:nowrap;font-size:20px}
+html[lang=en] #world>header .identity .seal{display:none}
+html[lang=en] #cover-title{font-size:clamp(32px,4.5vw,64px);line-height:1.1;letter-spacing:.015em}
+html[lang=en] .identity h1{font-size:clamp(19px,2vw,28px);letter-spacing:0}
+html[lang=en] #quest h2{font-size:clamp(20px,2vw,30px);letter-spacing:0}
+html[lang=en] .chat-header h2{font-size:clamp(20px,2.5vw,30px);letter-spacing:0;line-height:1.2}
+html[lang=en] .chat-bubble{font-family:Georgia,serif;font-size:19px;line-height:1.55;letter-spacing:0}
+html[lang=en] dialog.tabletop .paper-head h2{font-family:Georgia,serif;letter-spacing:0;font-size:25px}
+html[lang=en] dialog.tabletop .paper-head:after{font-size:11px;letter-spacing:0}
+html[lang=en] dialog.tabletop :is(#pages,.book-pages) p,html[lang=en] dialog.tabletop :is(#pages,.book-pages) .record span{font:17px/1.5 Georgia,serif;text-align:left;margin-bottom:12px}
+html[lang=en] dialog.tabletop .leaf{overflow:auto}
+html[lang=en] dialog.tabletop :is(#pages,.book-pages) h3{font-size:20px;letter-spacing:0}
+html[lang=en] .scale span{font-size:11px}
+html[lang=en] #completion .decree-script{display:block;height:auto;max-height:55dvh;overflow:auto;direction:ltr}
+html[lang=en] #completion .decree-script>h3,html[lang=en] #completion .decree-script>p,html[lang=en] #completion .decree-script .recognition-stamp{writing-mode:horizontal-tb;text-orientation:mixed;height:auto;letter-spacing:0;font-family:Georgia,serif;line-height:1.6}
+html[lang=en] #completion .decree-script>p{font-size:18px;margin:15px 0}
+html[lang=en] #completion .decree-script>h3{font-size:25px}
+html[lang=en] #completion .decree-script .recognition-stamp{display:inline-block;font-size:16px}
+@media(any-pointer:coarse) and (orientation:landscape){
+ .language-switch{margin-top:4px;font-size:13px}
+ html[lang=en] #cover-title{font-size:30px!important}
+ html[lang=en] #cover .cover-lead{font-size:12px;line-height:1.4}
+ html[lang=en] #world>header .identity{display:none}
+ html[lang=en] #world>header nav{margin-left:auto}
+ html[lang=en] #world>header nav button{font-size:11px}
+ html[lang=en] .chat-bubble{font-size:15px}
+ html[lang=en] .chat-header h2{font-size:20px}
+ html[lang=en] #quest p{display:none}
+ html[lang=en] #quest h2{font-size:17px}
+ html[lang=en] dialog.tabletop :is(#pages,.book-pages) p{font-size:14px}
+}

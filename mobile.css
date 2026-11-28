@@ -1,0 +1,23 @@
+#rotate-device{inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:12vh 28px;background:radial-gradient(ellipse at 50% 25%,#25414e,#091421 75%);color:#f6edd8;text-align:center;overflow:auto}
+#rotate-device::backdrop{background:#091421}
+#rotate-device h2{font:500 30px/1.5 Georgia,serif;letter-spacing:.08em;color:#dfbe80}
+#rotate-device p{font-size:17px;line-height:1.7}#rotate-device small{display:block;margin-top:35px;color:#cad6d9;line-height:1.8}
+.rotate-symbol{font:100px/1.2 Georgia,serif;color:#dfbe80;margin-top:5vh}
+#touch-menu{display:none}.touch-device #touch-menu{display:block}
+@media(any-pointer:coarse) and (orientation:landscape){
+ #world>header{top:max(8px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));align-items:center}
+ #world>header .identity h1{font-size:20px}#world>header .identity .seal,#world>header .identity div>span,#compass{display:none}
+ #world>header nav{gap:4px}#world>header nav button{min-height:40px;padding:5px 9px;font-size:12px}
+ #movement{display:block;left:max(16px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));z-index:3}
+ #movement button{width:44px;height:44px;min-height:44px}#movement div{gap:3px}
+ #hud{left:170px;right:max(16px,env(safe-area-inset-right));bottom:27px;gap:10px}#quest{padding-left:10px;max-width:45vw}#quest h2{font-size:20px;margin:3px 0}#quest p{font-size:12px;max-height:40px;overflow:auto}.eyeline{font-size:10px}
+ #world-action .control-hint{font-size:10px}#use{min-width:108px}#clock-line{bottom:3px;font-size:10px;padding-top:2px}#clock-line>:last-child{display:none}
+ #aim-controls{max-width:54vw}.button-row{gap:4px}#aim-controls button{font-size:12px;padding:5px 8px;min-height:40px}#aim-controls .control-hint{display:none}
+ #world:has(dialog[open]) #movement{display:none}
+ #cover .cover-panel{left:max(36px,env(safe-area-inset-left));right:auto;top:46%;bottom:auto;transform:translateY(-50%);width:44vw;text-align:left}
+ #cover-title{font-size:clamp(32px,5.6vw,50px)!important}#cover .cover-brand{display:none}#cover .cover-kicker{margin:0 0 5px;font-size:12px}#cover .cover-lead{font-size:13px;line-height:1.6;margin:8px 0}#cover .cover-rule{margin:8px 0}#cover #start-game{min-height:42px;padding:7px 22px}#cover-progress{font-size:11px;margin:5px 0}#cover .cover-secondary{margin:5px 0 0;width:100%;max-width:300px}#cover .cover-secondary button{min-height:36px;padding:4px;font-size:12px}#cover .cover-foot{bottom:10px;font-size:10px}
+ #cover{background-size:cover!important;background-position:center!important}#cover .cover-glow{background:linear-gradient(90deg,#091421e6,transparent 90%)!important}
+ dialog.tabletop{max-height:96dvh;height:96dvh}dialog.tabletop .paper-head{height:64px;padding:8px 5%}dialog.tabletop .paper-head h2{font-size:23px}dialog.tabletop .paper-head:after{bottom:12px;font-size:11px}dialog.tabletop :is(#pages,.book-pages){height:calc(100% - 64px);padding-top:10px;padding-bottom:10px}dialog.tabletop .leaf{overflow:auto}dialog.tabletop :is(#pages,.book-pages) p{font-size:15px;line-height:1.6;margin-bottom:8px}
+ #solar-lab{inset:56px 8px 20px auto;width:min(420px,52vw);max-height:calc(100dvh - 76px);padding:12px}#solar-lab .solar-grid{grid-template-columns:1fr}#solar-lab section{padding:10px}
+ #story{max-height:96dvh;height:96dvh;width:min(1000px,96vw)}.chat-bubble{font-size:16px;line-height:1.65;padding:10px 14px}#dialogue-log{gap:16px}.chat-header h2{font-size:22px}.chat-footer{padding:6px 16px}
+}

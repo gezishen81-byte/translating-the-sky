@@ -4,7 +4,11 @@ A browser-based educational game about astronomy and technological exchange betw
 
 ## Play
 
-Open `index.html` in a current desktop Chrome or Edge browser, or serve this directory with `python -m http.server 8000` and visit `http://localhost:8000`. No API key, account, paid service, or build step is required. Mobile touch controls are included. The interface and dialogue are in Chinese.
+Play [in Chinese](https://gezishen81-byte.github.io/translating-the-sky/) or [in English](https://gezishen81-byte.github.io/translating-the-sky/index.en.html). The cover and pause menu include a language switch. Both languages share browser progress on the same origin.
+
+Open `index.html` (Chinese) or `index.en.html` (English) in a current Chrome or Edge browser, or serve this directory with `python -m http.server 8000`. No API key, account, paid service, or build step is required. English dialogue, tasks, books and endings are bundled locally; there is no live translation dependency. The original compatibility view remains Chinese.
+
+On phones, turn on auto-rotate and hold the device in landscape. Portrait orientation displays a rotation prompt and releases held movement. Drag the scene to look around, use the arrow buttons to walk, and tap interaction buttons. A touch menu is available. The browser is not forced into fullscreen or an unsupported orientation lock.
 
 For GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root). The published project URL is shown by GitHub after deployment. Do not treat an unverified URL as already live.
 
@@ -50,5 +54,4 @@ The third-party guitar recording used in the private classroom build is not incl
 ## License and third-party data
 
 Original project code is released under the MIT License. Project-generated artwork is made available under the same terms to the extent the contributor holds rights. Third-party catalogue data and external references are not relicensed by this project; see `THIRD_PARTY_NOTICES.md`.
-
 
